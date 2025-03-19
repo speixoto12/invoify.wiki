@@ -16,12 +16,11 @@ The project started on the 17th of September in 2023. Initially it had a lot of 
 
 ### How important it is?
 
-
-
+This project aims to solve a common problem: invoice generation is a critical need for freelancers, small businesses and contractors, providing a free alternative to platforms like FreshBooks or QuickBooks.
 
 ### What is it good for?
 
-The main objective of this project is to ease the creation of invoice
+This project helps users generating professional, polished and branded invoices with customizable templates, client details and itemized billing.
 
 ### What are the technologies involved?
 
