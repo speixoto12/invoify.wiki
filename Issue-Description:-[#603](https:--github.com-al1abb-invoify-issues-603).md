@@ -1,0 +1,1 @@
+# Print Invoice Immediately ([#603](https://github.com/al1abb/invoify/issues/603))
