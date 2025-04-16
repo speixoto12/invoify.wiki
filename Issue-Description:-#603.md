@@ -36,6 +36,19 @@ This feature was implemented by changing 3 source files (more details available 
 
 ## Design of the fix
 
+The implementation of this feature was based on the existing functions used by the server endpoints to generate the HTML of the final PDF, basically having the same functionality of the server but on the user's client (the browser).
+
+To start, a new function was created and made available for use on the invoice context. This function begins by rendering the invoice template being used to HTML and is then responsible for spawning a print window on the user's browser with the previous HTML, allowing the user to choose how to proceed with the resulting PDF.
+
+Then, all that was left to do was to add a way to call this function on the UI.
+
+However some problems arose from this basic implementation: 
+ - When testing on different browsers, some would block the print window from popping up. For this, we added a check for the print window and displayed an error toast if the user declined, warning him to allow popups to print his invoices.
+ - Another issue we faced was that, sometimes, the window take some time to load, and by clicking the `Generate PDF` button again, would cause two windows to be open, causing some confusion. To fix this, we listened to events from the print window to check if it was already open.
+ - We also made sure to avoid bugs caused by slower browsers taking longer to render the invoice by defining some timeouts if the document took too long to be prepared
+
+Below is a sequence diagram of the implementation:
+
 ```mermaid
 sequenceDiagram
     participant User
