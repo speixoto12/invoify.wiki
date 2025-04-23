@@ -18,6 +18,16 @@ This bug was fixed by changing 1 source file (more details available on the open
 
 ## Design of the fix
 
+Upon submission, the validator was already checking whether the value is greater than zero, as negative or zero values are not valid in the context of invoice pricing. If this condition fails, the client receives an error message: ```"Must be a number greater than 0"```.
+
+If the value passes this initial check, the validator now also verifies whether the number is within JavaScript’s safe integer range by ensuring it is less than or equal to ```Number.MAX_SAFE_INTEGER``` (9007199254740991). If the value exceeds this limit, another error is returned to the client: ```"Must be ≤ 9007199254740991"```.
+
+If both conditions are met, the validator returns a success response, indicating that the ```unitPrice``` value is valid and safe to use in calculations.
+
+This validation ensures that user input remains within safe and expected bounds, preventing client-side errors and improving the reliability of the application's financial computations.
+
+Below is a sequence diagram illustrating the validation process for the ```unitPrice``` field.
+
 ```mermaid
 sequenceDiagram
     participant C as Client
