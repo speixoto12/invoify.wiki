@@ -12,7 +12,26 @@ This bug disrupted the user experience by causing the app to crash when unusuall
 
 This bug was fixed by changing 1 source file (more details available on the opened [pull request](https://github.com/al1abb/invoify/pull/648/files)):
 
-- lib/schemas.ts -> Added upper-bound check to prevent values from exceeding JavaScript's limit.
+- lib/schemas.ts -> Enhanced ```unitPrice``` input validation by enforcing an upper limit to prevent excessive values
 
 ![file-changes](https://github.com/user-attachments/assets/b6ce310b-3e8b-4857-9a07-e8914e85f35d)
 
+## Design of the fix
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant V as Validator
+    C->>V: Submit unitPrice value
+    V->>V: Check if value > 0
+    alt value > 0
+        V->>V: Check if value ≤ MAX_SAFE_INTEGER
+        alt within range
+            V-->>C: Validation Success
+        else
+            V-->>C: Error: "Must be ≤ 9007199254740991"
+        end
+    else
+        V-->>C: Error: "Must be a number greater than 0"
+    end
+```
