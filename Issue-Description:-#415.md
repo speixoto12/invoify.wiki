@@ -17,3 +17,5 @@ The bug was fixed by changing two 2 files:
 
 ## Design of the fix
 The data passed by props to the component where the data was being presented included the objects _sender_, _receiver_ and _details_. However, the customInputs field of both sender and receiver objects was not being displayed. Thus, it was only needed to choose a place within the pdf to display them.
+
+
