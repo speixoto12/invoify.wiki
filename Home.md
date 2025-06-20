@@ -5,3 +5,13 @@
 - [[Issue Description: #415]]
 
 [[Project Maintainability Status]]
+
+---
+
+# Contributions
+
+Rui Carvalho - 33%
+
+Sérgio Peixoto - 33%
+
+Tiago Azevedo - 33%
